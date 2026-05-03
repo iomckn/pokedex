@@ -1,0 +1,235 @@
+:root {
+    --pokedex-red: #c03028;
+    --pokedex-dark-red: #8a201a;
+    --screen-green: #a8e6a3;
+    --dark-bg: #121926;
+    --font-pixel: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: var(--font-pixel);
+}
+
+/* Boîtier du Pokédex */
+.pokedex {
+    background-color: var(--pokedex-red);
+    width: 450px;
+    height: 600px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: inset -8px -8px 0px rgba(0,0,0,0.2), 15px 15px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    border: 3px solid #222;
+}
+
+/* Haut : Lumières */
+.top-section {
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.main-light {
+    width: 55px;
+    height: 55px;
+    background: radial-gradient(circle, #ade1ff, #3b82f6);
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.small-lights {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.light { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #333; }
+.red-light { background-color: #ff4d4d; }
+.yellow-light { background-color: #ffcc00; }
+.green-light { background-color: #2ecc71; }
+
+.title {
+    color: white;
+    margin: 0 0 0 15px;
+    font-size: 26px;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 0px #333;
+}
+
+/* Zone de l'écran */
+.screen-container {
+    background-color: #333;
+    margin: 0 45px;
+    padding: 35px 20px;
+    border-radius: 12px;
+    height: 240px;
+    display: flex;
+    box-shadow: inset 0 0 15px black;
+}
+
+.screen {
+    background-color: var(--screen-green);
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 4px solid #444;
+    color: #3d6b3f;
+    font-weight: bold;
+}
+
+.divider {
+    height: 5px;
+    background-color: var(--pokedex-dark-red);
+    margin-top: 25px;
+}
+
+/* Barres bleues et rouges au milieu */
+.decoration {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: absolute;
+    bottom: 125px;
+    left: 180px;
+}
+
+.bar { width: 45px; height: 7px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.2); }
+.blue-bar { background-color: #517ae6; }
+.red-bar { background-color: #e65151; }
+
+/* Bas : Contrôles */
+.bottom-section {
+    flex-grow: 1;
+    padding: 0 45px 30px 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+/* D-Pad (Croix) */
+.d-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 35px);
+    grid-template-rows: repeat(3, 35px);
+    background-color: #1a1e24;
+    padding: 6px;
+    border-radius: 8px;
+    border: 2px solid #111;
+}
+
+.d-pad div { background-color: #2c333f; }
+.up { grid-area: 1 / 2; border-radius: 4px 4px 0 0; }
+.down { grid-area: 3 / 2; border-radius: 0 0 4px 4px; }
+.left { grid-area: 2 / 1; border-radius: 4px 0 0 4px; }
+.right { grid-area: 2 / 3; border-radius: 0 4px 4px 0; }
+.center { grid-area: 2 / 2; }
+
+/* Bouton START */
+.btn-start {
+    background-color: #5cc063;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px #3d8a42, 0 8px 15px rgba(0,0,0,0.3);
+    transition: all 0.1s;
+}
+
+.btn-start:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px #3d8a42;
+}
+
+
+
+
+
+
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.hidden {
+    display: none;
+}
+
+.loading-box {
+    background: #0d1b2a;
+    padding: 30px;
+    border-radius: 10px;
+    border: 5px solid red;
+    text-align: center;
+}
+
+.scan-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2ecc71;
+}
+
+.scan-sub {
+    margin-top: 10px;
+    color: #2ecc71;
+}
+
+/* 🔥 animation des points */
+.dots {
+    margin: 15px 0;
+}
+
+.dots span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background: #2ecc71;
+    border-radius: 50%;
+    animation: bounce 1.5s infinite;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}

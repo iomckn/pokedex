@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex App</title>
+    <!-- On lie le fichier CSS ici -->
+    <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+    <div id="loading-screen" class="loading-screen hidden">
+        <div class="loading-box">
+            <p class="scan-text">> SCAN EN COURS...</p>
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <p class="scan-sub">Recherche de Pokémon...</p>
+        </div>
+    </div>
+
+    <div class="pokedex">
+        <!-- Section supérieure : Lumières et Titre -->
+        <div class="top-section">
+            <div class="main-light"></div>
+            <div class="small-lights">
+                <div class="light red-light"></div>
+                <div class="light yellow-light"></div>
+                <div class="light green-light"></div>
+            </div>
+            <h1 class="title">POKÉDEX</h1>
+        </div>
+
+        <!-- Section Écran -->
+        <div class="screen-container">
+            <div class="screen">
+                <p>> SYSTÈME PRÊT</p>
+                <p>> APPUYEZ SUR START</p>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Décorations (barres horizontales) -->
+        <div class="decoration">
+            <div class="bar blue-bar"></div>
+            <div class="bar red-bar"></div>
+        </div>
+
+        <!-- Section basse : Contrôles -->
+        <div class="bottom-section">
+            <div class="d-pad">
+                <div class="up"></div>
+                <div class="left"></div>
+                <div class="center"></div>
+                <div class="right"></div>
+                <div class="down"></div>
+            </div>
+
+            <form action="/generate" method="POST" onsubmit="startLoading()">
+                <button type="submit" class="btn-start">START</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+<script>
+function startLoading() {
+    document.getElementById("loading-screen").classList.remove("hidden");
+}
+</script>
+</html>
